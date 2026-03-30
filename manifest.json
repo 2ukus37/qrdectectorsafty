@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Intelligent QR Analyzer",
+  "version": "2.0.0",
+  "description": "Detects QR codes on any webpage and performs AI-powered security analysis with risk scoring.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://urlscan.io/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "jsQR.min.js",
+        "zxing-reader.js",
+        "qrDecoder.js",
+        "analyzer.js",
+        "riskEngine.js",
+        "urlscanAdapter.js",
+        "scanner.js",
+        "ui.js",
+        "content.js"
+      ],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Intelligent QR Analyzer"
+  },
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*", "zxing_reader.wasm"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

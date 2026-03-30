@@ -1,0 +1,414 @@
+/**
+ * styles.css — Intelligent QR Analyzer
+ * All selectors are namespaced under #qr-detector-container to avoid
+ * collisions with host page styles.
+ */
+
+/* ── Container ─────────────────────────────────────────────────────────── */
+#qr-detector-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 0; height: 0;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+#qr-detector-container * {
+  box-sizing: border-box;
+}
+
+/* ── Floating Action Button ─────────────────────────────────────────────── */
+.qr-detector-fab {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(102,126,234,0.45);
+  transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), background 0.4s ease, box-shadow 0.3s ease;
+  color: white;
+  z-index: 2147483647;
+}
+
+.qr-detector-fab:hover {
+  transform: scale(1.12);
+  box-shadow: 0 8px 24px rgba(102,126,234,0.55);
+}
+
+.qr-detector-fab:active { transform: scale(0.95); }
+
+.qr-detector-badge {
+  position: absolute;
+  top: -4px; right: -4px;
+  min-width: 22px; height: 22px;
+  padding: 0 5px;
+  border-radius: 11px;
+  background: #ef4444;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(239,68,68,0.5);
+}
+
+/* ── Panel ──────────────────────────────────────────────────────────────── */
+.qr-detector-panel {
+  position: fixed;
+  bottom: 90px; right: 24px;
+  width: 380px;
+  max-height: 520px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.18);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 2147483646;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(.34,1.56,.64,1);
+}
+
+.qr-detector-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: white;
+  flex-shrink: 0;
+}
+
+.qr-panel-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+}
+
+.qr-detector-panel-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.qr-detector-panel-actions button {
+  width: 30px; height: 30px;
+  border: none;
+  background: rgba(255,255,255,0.12);
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: background 0.2s;
+}
+
+.qr-detector-panel-actions button:hover { background: rgba(255,255,255,0.25); }
+.qr-detector-panel-actions button.qr-detector-active { background: rgba(255,255,255,0.35); }
+
+/* Strict mode banner */
+.qr-strict-banner {
+  background: #7c3aed;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.qr-detector-panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.qr-detector-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* ── Panel Items ────────────────────────────────────────────────────────── */
+.qr-detector-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 12px;
+  margin-bottom: 8px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border-left: 4px solid #e2e8f0;
+  transition: background 0.2s;
+}
+
+.qr-detector-item:last-child { margin-bottom: 0; }
+.qr-detector-item:hover { background: #f1f5f9; }
+
+/* Risk-level left border colors */
+.qr-risk-safe       { border-left-color: #22c55e; }
+.qr-risk-suspicious { border-left-color: #f59e0b; }
+.qr-risk-high-risk  { border-left-color: #ef4444; }
+
+.qr-detector-item-content {
+  flex: 1;
+  min-width: 0;
+  margin-right: 10px;
+}
+
+/* Risk badge pill */
+.qr-risk-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 20px;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+.qr-detector-item-type {
+  font-size: 12px;
+  color: #475569;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.qr-detector-item-source {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.qr-detector-item-data {
+  font-size: 12px;
+  color: #334155;
+  word-break: break-all;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  background: #e2e8f0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-top: 4px;
+}
+
+/* ── Accordion ──────────────────────────────────────────────────────────── */
+.qr-accordion { margin-top: 8px; }
+
+.qr-accordion-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 11px;
+  color: #64748b;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.qr-accordion-toggle:hover { color: #334155; }
+
+.qr-accordion-body {
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+}
+
+.qr-accordion-closed { max-height: 0; }
+.qr-accordion-open   { max-height: 400px; }
+
+.qr-reasons-list,
+.qr-rec-list {
+  margin: 6px 0 4px 0;
+  padding-left: 16px;
+  font-size: 11px;
+  color: #475569;
+}
+
+.qr-reasons-list li { margin-bottom: 3px; }
+.qr-rec-list li     { margin-bottom: 3px; color: #0f766e; }
+
+.qr-rec-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f766e;
+  margin-top: 6px;
+}
+
+/* ── Action Buttons ─────────────────────────────────────────────────────── */
+.qr-detector-item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.qr-detector-btn {
+  width: 30px; height: 30px;
+  border: none;
+  background: #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.qr-detector-btn:hover  { transform: translateY(-1px); }
+.qr-detector-btn:active { transform: translateY(0); }
+
+/* ── Highlights ─────────────────────────────────────────────────────────── */
+.qr-detector-highlight {
+  position: absolute;
+  border: 3px solid #667eea;
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 2147483645;
+  box-shadow: 0 0 0 4px rgba(102,126,234,0.2);
+  transition: border-color 0.3s;
+}
+
+.qr-highlight-label {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #667eea;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ── Toast ──────────────────────────────────────────────────────────────── */
+.qr-detector-toast {
+  position: fixed;
+  bottom: 96px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: #1e293b;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 2147483647;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.qr-detector-toast-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Visibility States ──────────────────────────────────────────────────── */
+.qr-detector-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.qr-detector-visible { opacity: 1; pointer-events: auto; }
+
+.qr-detector-fab.qr-detector-hidden  { transform: scale(0) rotate(-180deg) !important; }
+.qr-detector-fab.qr-detector-visible { transform: scale(1) rotate(0); }
+
+.qr-detector-panel.qr-detector-hidden  { transform: translateY(24px) scale(0.95); }
+.qr-detector-panel.qr-detector-visible { transform: translateY(0) scale(1); }
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────── */
+.qr-detector-panel-content::-webkit-scrollbar { width: 5px; }
+.qr-detector-panel-content::-webkit-scrollbar-track { background: transparent; }
+.qr-detector-panel-content::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+.qr-detector-panel-content::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ── Animations ─────────────────────────────────────────────────────────── */
+@keyframes qr-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes qr-highlight-pulse {
+  0%,100% { box-shadow: 0 0 0 4px rgba(102,126,234,0.2); }
+  50%      { box-shadow: 0 0 0 10px rgba(239,68,68,0.25); }
+}
+
+/* ── Dark Mode ──────────────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  .qr-detector-panel   { background: #0f172a; color: #e2e8f0; }
+  .qr-detector-item    { background: #1e293b; }
+  .qr-detector-item:hover { background: #263548; }
+  .qr-detector-item-data  { background: #334155; color: #cbd5e1; }
+  .qr-detector-btn     { background: #334155; color: #94a3b8; }
+  .qr-detector-empty   { color: #475569; }
+  .qr-accordion-toggle { color: #94a3b8; }
+  .qr-reasons-list li  { color: #94a3b8; }
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .qr-detector-panel {
+    width: calc(100vw - 24px);
+    right: 12px;
+    bottom: 76px;
+    max-height: 65vh;
+    border-radius: 14px;
+  }
+  .qr-detector-fab {
+    right: 12px; bottom: 12px;
+    width: 50px; height: 50px;
+  }
+  .qr-detector-item-actions { flex-direction: row; }
+}
+
+/* ── URLScan.io enrichment badges ───────────────────────────────────────── */
+.qr-urlscan-badge {
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.2px;
+}
+
+.qr-urlscan-badge a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.qr-urlscan-pending {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-top: 6px;
+  font-style: italic;
+  animation: qr-pulse-opacity 1.5s ease-in-out infinite;
+}
+
+@keyframes qr-pulse-opacity {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}

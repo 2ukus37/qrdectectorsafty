@@ -1,0 +1,45 @@
+[build]
+  publish = "webapp"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Serve shared JS modules from root so webapp/../ paths resolve correctly
+[[redirects]]
+  from = "/jsQR.min.js"
+  to   = "/jsQR.min.js"
+  status = 200
+
+[[redirects]]
+  from = "/zxing-reader.js"
+  to   = "/zxing-reader.js"
+  status = 200
+
+[[redirects]]
+  from = "/zxing_reader.wasm"
+  to   = "/zxing_reader.wasm"
+  status = 200
+
+[[redirects]]
+  from = "/analyzer.js"
+  to   = "/analyzer.js"
+  status = 200
+
+[[redirects]]
+  from = "/riskEngine.js"
+  to   = "/riskEngine.js"
+  status = 200
+
+[[redirects]]
+  from = "/urlscanAdapter.js"
+  to   = "/urlscanAdapter.js"
+  status = 200
+
+[[redirects]]
+  from = "/qrDecoder.js"
+  to   = "/qrDecoder.js"
+  status = 200

@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "zxing-wasm": "^3.0.1"
+  }
+}
